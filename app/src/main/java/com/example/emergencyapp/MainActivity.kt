@@ -16,32 +16,21 @@ import com.example.emergencyapp.ui.theme.EmergencyAppTheme
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        val emergencies = arrayListOf<Emergency>()
+        emergencies.add(Emergency(R.drawable.child_care, "Child","16000"))
+        emergencies.add(Emergency(R.drawable.police, "Police","122"))
+        emergencies.add(Emergency(R.drawable.fire, "Fire","180"))
+
         enableEdgeToEdge()
         setContent {
-            EmergencyAppTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }
+            Scaffold(
+                modifier = Modifier.fillMaxSize()
+            ) { innerPadding ->
+                // innerPadding هنا هو اللي هيحجز المساحة بتاعة الـ status bar / navigation bar
+                Recycle(modifier = Modifier.padding(innerPadding))
             }
         }
     }
 }
 
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    EmergencyAppTheme {
-        Greeting("Android")
-    }
-}

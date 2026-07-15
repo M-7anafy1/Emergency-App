@@ -11,24 +11,24 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.emergencyapp.ui.theme.EmergencyAppTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
-        val emergencies = arrayListOf<Emergency>()
-        emergencies.add(Emergency(R.drawable.child_care, "Child","16000"))
-        emergencies.add(Emergency(R.drawable.police, "Police","122"))
-        emergencies.add(Emergency(R.drawable.fire, "Fire","180"))
-
         enableEdgeToEdge()
         setContent {
+            val viewModel: EmergencyViewModel = viewModel()
+
             Scaffold(
                 modifier = Modifier.fillMaxSize()
             ) { innerPadding ->
                 // innerPadding هنا هو اللي هيحجز المساحة بتاعة الـ status bar / navigation bar
-                Recycle(modifier = Modifier.padding(innerPadding))
+                Recycle(
+                    modifier = Modifier.padding(innerPadding),
+                    viewModel = viewModel
+                    )
             }
         }
     }
